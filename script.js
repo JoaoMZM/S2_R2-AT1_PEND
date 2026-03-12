@@ -1,11 +1,21 @@
-let lista = document.querySelector("#lista");
-let button = document.getElementById("btnAdd");
-let nome = document.getElementById("nome");
-let i = 0;
-let itens = [];
+let input = document.getElementById("inputTarefa");
+let mensagem = document.querySelector("#mensagem");
+let listaTarefa = document.querySelector(".list-group")
 
-button.addEventListener("click", () => {
-    itens.push(`Item ${i + 1}`);
-    lista.innerHTML += `<li>${nome.value+ ` nome ${[i]}`}</li>`;
-    i++;
-});
+function adicionarTarefa() {
+    let inputValue = input.value;
+    if (inputValue.trim() == undefined || inputValue.trim() == null || inputValue.trim() == "") {
+        mensagem.innerText = `Tarefa vazia!`;
+        mensagem.classList.add("text-danger");
+    } else {
+
+        let tarefa = document.createElement("li");
+        tarefa.innerText = `${inputValue}`
+
+        mensagem.innerText = `Tarefa adicionada com sucesso!`;
+        mensagem.className = "text-success fw-bold";
+        listaTarefa.appendChild(tarefa);
+
+        input.value = "";
+    }
+}

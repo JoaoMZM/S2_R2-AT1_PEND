@@ -1,5 +1,6 @@
 let input = document.getElementById('nome');
+let mensagem = document.querySelector('#mensagem')
 
 function exibirNome() {
-    alert(input.value);
+    mensagem.innerText = input.value;
 }

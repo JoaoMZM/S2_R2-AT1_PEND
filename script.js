@@ -1,6 +1,5 @@
-let input = document.getElementById('nome');
-let mensagem = document.querySelector('#mensagem')
-
-function exibirNome() {
-    mensagem.innerText = input.value;
+let textoAlterado = "Texto alterado com JavaScript!"
+let texto = document.querySelector("#texto")
+function mudarTexto() {
+    texto.innerText = textoAlterado;
 }
